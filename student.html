@@ -1,0 +1,338 @@
+<<!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Student Identification | IMS458</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+        <style>
+            :root {
+                --bg-color: #0D131F;
+                --card-bg: #161F30;
+                --accent-color: #00F5D4;
+                --text-main: #FFFFFF;
+                --text-muted: #94A3B8;
+                --border-color: #233047;
+            }
+
+            body {
+                background-color: var(--bg-color);
+                font-family: 'Poppins', sans-serif;
+                margin: 0;
+                padding: 50px 20px;
+                color: #C3C9D5;
+            }
+
+            .container {
+                max-width: 460px;
+                margin: 0 auto;
+            }
+
+
+            .id-card {
+                background: var(--card-bg);
+                border: 1px solid var(--border-color);
+                border-radius: 24px;
+                padding: 40px 30px;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+                transition: 0.3s ease;
+            }
+
+            .id-card:hover {
+                border-color: var(--accent-color);
+            }
+
+            .window-header {
+                position: absolute;
+                top: 20px;
+                left: 25px;
+            }
+
+            .dot {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                display: inline-block;
+                margin-right: 4px;
+            }
+
+            .dot.r {
+                background: #FF5F56;
+            }
+
+            .dot.y {
+                background: #FFBD2E;
+            }
+
+            .dot.g {
+                background: #27C93F;
+            }
+
+            .sys-status {
+                position: absolute;
+                top: 16px;
+                right: 25px;
+                font-family: monospace;
+                font-size: 11px;
+                color: var(--accent-color);
+            }
+
+            .laser-line {
+                position: absolute;
+                top: -10px;
+                left: 0;
+                width: 100%;
+                height: 3px;
+                background: var(--accent-color);
+                box-shadow: 0 0 12px var(--accent-color);
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .id-card:hover .laser-line {
+                animation: scanNow 2.2s linear infinite;
+            }
+
+            @keyframes scanNow {
+                0% {
+                    top: 0%;
+                    opacity: 0;
+                }
+
+                10% {
+                    opacity: 1;
+                }
+
+                90% {
+                    opacity: 1;
+                }
+
+                100% {
+                    top: 100%;
+                    opacity: 0;
+                }
+            }
+
+            .avatar-area {
+                text-align: center;
+                margin-top: 15px;
+                margin-bottom: 25px;
+            }
+
+            .avatar-area img {
+                width: 125px;
+                height: 125px;
+                border-radius: 50%;
+                border: 3px solid var(--accent-color);
+                padding: 4px;
+                object-fit: cover;
+            }
+
+            .avatar-area h2 {
+                font-size: 21px;
+                color: var(--text-main);
+                margin: 15px 0 2px 0;
+                letter-spacing: 0.5px;
+            }
+
+            .avatar-area p {
+                font-size: 11px;
+                color: var(--accent-color);
+                margin: 0;
+                font-weight: 500;
+                letter-spacing: 0.5px;
+            }
+
+            .info-table {
+                width: 100%;
+                margin-bottom: 25px;
+                border-collapse: collapse;
+            }
+
+            .info-table td {
+                padding: 10px 4px;
+                font-size: 13.5px;
+            }
+
+            .info-table tr {
+                border-bottom: 1px solid #1E293B;
+            }
+
+            .info-table tr:last-child {
+                border-bottom: none;
+            }
+
+            .field-title {
+                color: var(--accent-color);
+                font-weight: 600;
+                font-size: 11px;
+                letter-spacing: 1px;
+                width: 30%;
+            }
+
+            .field-value {
+                color: var(--text-main);
+                width: 70%;
+            }
+
+            .terminal-link-box {
+                background: #090F1A;
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                padding: 14px 20px;
+                margin-bottom: 30px;
+                display: flex;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .terminal-text {
+                font-family: monospace;
+                font-size: 13px;
+                color: #C3C9D5;
+                white-space: nowrap;
+                overflow: hidden;
+                border-right: 3px solid var(--accent-color);
+                max-width: 0;
+                animation:
+                    typeLink 3s steps(40, end) forwards,
+                    blinkCursor 0.8s step-end infinite;
+            }
+
+            .terminal-text a {
+                color: #94A3B8;
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+
+            .terminal-text a:hover {
+                color: var(--accent-color);
+                text-decoration: underline;
+            }
+
+            @keyframes typeLink {
+                from {
+                    max-width: 0;
+                }
+
+                to {
+                    max-width: 100%;
+                }
+            }
+
+            @keyframes blinkCursor {
+
+                from,
+                to {
+                    border-color: transparent;
+                }
+
+                50% {
+                    border-color: var(--accent-color);
+                }
+            }
+
+            .back-nav {
+                text-align: center;
+            }
+
+            .btn-return {
+                display: inline-block;
+                background: transparent;
+                color: var(--accent-color);
+                border: 2px solid var(--accent-color);
+                padding: 10px 24px;
+                text-decoration: none;
+                border-radius: 8px;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+                transition: 0.3s;
+            }
+
+            .btn-return:hover {
+                background: var(--accent-color);
+                color: #0D131F;
+                box-shadow: 0 0 15px rgba(0, 245, 212, 0.4);
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <div class="container">
+            <div class="id-card">
+
+                <div class="laser-line"></div>
+
+                <div class="window-header">
+                    <div class="dot r"></div>
+                    <div class="dot y"></div>
+                    <div class="dot g"></div>
+                </div>
+                <div class="sys-status">[SECURE_ACCESS]</div>
+
+                <div class="avatar-area">
+                    <img src="images/student pic.jpg" alt="Elisa Balqis">
+                    <h2>Student Identification</h2>
+                    <p>IMS458: Web Design and Management</p>
+                </div>
+
+                <table class="info-table">
+                    <tr>
+                        <td class="field-title">TITLE</td>
+                        <td class="field-value">A Professional E-resume Website</td>
+                    </tr>
+                    <tr>
+                        <td class="field-title">NAME</td>
+                        <td class="field-value">Elisa Balqis Binti Khairul Asmadi</td>
+                    </tr>
+                    <tr>
+                        <td class="field-title">STUDENT ID</td>
+                        <td class="field-value">2025421846</td>
+                    </tr>
+                    <tr>
+                        <td class="field-title">GROUP</td>
+                        <td class="field-value">SI2622B</td>
+                    </tr>
+                    <tr>
+                        <td class="field-title">COURSE</td>
+                        <td class="field-value">Web Design and Management</td>
+                    </tr>
+                    <tr>
+                        <td class="field-title">FACULTY</td>
+                        <td class="field-value">Information Management</td>
+                    </tr>
+                    <tr>
+                        <td class="field-title">SUBMISSION</td>
+                        <td class="field-value">7 June 2026</td>
+                    </tr>
+                </table>
+
+                <div class="terminal-link-box">
+                    <div class="terminal-text">
+                        <span style="color: var(--accent-color); font-weight: bold;">&gt;_</span> link_target: <a
+                            href="https://ufuture.uitm.edu.my" target="_blank">ufuture.uitm.edu.my</a>
+                    </div>
+                </div>
+
+                <div class="back-nav">
+                    <a href="index.html" class="btn-return">
+                        <i class="fas fa-chevron-left" style="margin-right: 5px;"></i> BACK TO PORTFOLIO
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </body>
+
+    </html>

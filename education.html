@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education | Elisa Balqis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0D131F;
+            --card-bg: #161F30;
+            --accent-color: #00F5D4;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-color: #233047;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-muted);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px;
+            overflow-x: hidden;
+        }
+
+
+        .name-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .name-header img {
+            height: 65px;
+            width: auto;
+            display: inline-block;
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 5px;
+            background-color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent-color), inset 0 0 10px var(--accent-color);
+            animation: floatAnimation 3s ease-in-out infinite;
+        }
+
+        @keyframes floatAnimation {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8A99AD;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 5px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.6);
+
+        }
+
+
+        .education-container {
+            max-width: 1050px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -56px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-color);
+            border: 4px solid var(--bg-color);
+        }
+
+        .edu-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 25px;
+            flex-shrink: 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+        }
+
+        .edu-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 245, 212, 0.1);
+        }
+
+        .edu-logo {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            flex-shrink: 0;
+        }
+
+        .edu-slideshow {
+            width: 160px;
+            height: 160px;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .edu-slideshow img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .edu-slideshow img.active {
+            opacity: 1;
+        }
+
+        .edu-info {
+            flex: 1;
+        }
+
+        .edu-info h2 {
+            margin: 0;
+            color: var(--text-main);
+            font-size: 23px;
+            font-weight: 600;
+        }
+
+        .edu-info .university {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .edu-info .year {
+            font-size: 12px;
+            background: rgba(0, 245, 212, 0.1);
+            color: var(--accent-color);
+            padding: 4px 14px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .edu-info p {
+            font-size: 14px;
+            line-height: 1.7;
+            text-align: justify;
+            margin: 0;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+
+        .gpa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .gpa-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 25px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .gpa-card h3 {
+            color: var(--accent-color);
+            margin: 5px 0 0 0;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .gpa-card span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            display: block;
+        }
+
+
+        .cta-section {
+            text-align: center;
+            margin-top: 80px;
+            padding-bottom: 60px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 14px 45px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px rgba(0, 245, 212, 0.1);
+            text-transform: uppercase;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-color);
+            color: #0D131F;
+            box-shadow: 0 0 30px var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .edu-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+
+            .timeline {
+                padding-left: 30px;
+            }
+
+            .timeline::before {
+                left: 0;
+            }
+
+            .timeline-item::before {
+                left: -6px;
+            }
+
+            .edu-slideshow,
+            .edu-logo {
+                width: 140px;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="name-header">
+        <img src="images/eb logo name.png" alt="EB Logo">
+    </div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT ME</a>
+        <a href="education.html" class="active">EDUCATION</a>
+        <a href="skills.html">SKILLS</a>
+        <a href="experience.html">EXPERIENCE</a>
+        <a href="project.html">PROJECTS</a>
+        <a href="awards.html">AWARDS</a>
+        <a href="contact_me.html">CONTACT ME</a>
+    </nav>
+
+    <div class="education-container">
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="edu-card">
+                    <img src="images/EDU 1.jpg" alt="Tadika Lee Rubber" class="edu-logo">
+                    <div class="edu-info">
+                        <div class="university">Tadika Lee Rubber (南益幼儿园)</div>
+                        <h2>Early Childhood Education</h2>
+                        <div class="year">Preschool Years</div>
+                        <p>This was where my educational journey began. Studying in a Chinese-medium preschool helped
+                            me develop early communication skills, confidence, and adaptability.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="edu-card">
+                    <img src="images/EDU 1.png" alt="SJK(C) Nan Yik" class="edu-logo">
+                    <div class="edu-info">
+                        <div class="university">SJK(C) Nan Yik 'Lee Rubber' (南益华小)</div>
+                        <h2>Primary School Education</h2>
+                        <div class="year">Standard 1 - Standard 6</div>
+                        <p>I spent six years studying in a Chinese primary school, where I developed discipline,
+                            communication skills, and appreciation for different cultures.
+                            <span class="highlight">gymnast from Standard 1 to Standard 4</span>, building heavy
+                            physical resilience, agility, and a strong sense of discipline.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="edu-card">
+                    <div class="edu-slideshow" id="sek5-slides">
+                        <img src="images/SEK 5.png" class="active" alt="SMK Seksyen 5 1">
+                        <img src="images/SEK 52.jpg" alt="SMK Seksyen 5 2">
+                        <img src="images/SEK 53.jpg" alt="SMK Seksyen 5 3">
+                        <img src="images/SEK 54.jpg" alt="SMK Seksyen 5 4">
+                    </div>
+                    <div class="edu-info">
+                        <div class="university">SMK Seksyen 5 Wangsa Maju</div>
+                        <h2>Secondary School Education</h2>
+                        <div class="year">SPM Alumna (Form 1 - Form 5)</div>
+                        <p>Transitioned into secondary school education, establishing core critical thinking skills,
+                            academic excellence, and active involvement in school organizations, culminating in a strong
+                            baseline for my tertiary education.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="edu-card">
+                    <div class="edu-slideshow" id="perak-slides">
+                        <img src="images/PERAK 1.jpg" class="active" alt="UiTM Perak 1">
+                        <img src="images/PERAK 2.JPG" alt="UiTM Perak 2">
+                        <img src="images/PERAK 3.jpg" alt="UiTM Perak 3">
+                        <img src="images/PERAK 4.jpg" alt="UiTM Perak 4">
+                        <img src="images/PERAK 5.jpg" alt="UiTM Perak 5">
+                        <img src="images/PERAK 6.jpg" alt="UiTM Perak 6">
+                    </div>
+                    <div class="edu-info">
+                        <div class="university">UiTM Kampus Seri Iskandar, Perak</div>
+                        <h2>Diploma in Graphic Design & Multimedia</h2>
+                        <div class="year">Graduated at Age 21 (2021 - 2024)</div>
+                        <p>Graduated successfully at <span class="highlight">age 21</span>. Mastered graphic
+                            communication architectures, dynamic digital design systems, and UI/UX engineering. This
+                            creative background fuels my unique design-driven approach to information technologies.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="edu-card">
+                    <div class="edu-slideshow" id="degree-slides">
+                        <img src="images/DEGREE 1.jpg" class="active" alt="Degree Pic 1">
+                        <img src="images/DEGREE 2.jpg" alt="Degree Pic 2">
+                    </div>
+                    <div class="edu-info">
+                        <div class="university">UiTM Kampus Puncak Perdana, Selangor</div>
+                        <h2>Bachelor of Information Systems (Hons.) Management</h2>
+                        <div class="year">2025 - Present (Current Age: 22)</div>
+                        <p>Currently synthesizing database logic, data modeling, and enterprise information
+                            architectures. Focusing on creating high-performance digital environments that are visually
+                            sleking, intuitive, and strategically optimized.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="gpa-grid">
+            <div class="gpa-card">
+                <span>Current Age (2026)</span>
+                <h3>22 Years</h3>
+            </div>
+            <div class="gpa-card">
+                <span>Degree Intake</span>
+                <h3>Year 2025</h3>
+            </div>
+            <div class="gpa-card">
+                <span>Dip Graduation</span>
+                <h3>Age 21</h3>
+            </div>
+            <div class="gpa-card">
+                <span>Years Designing</span>
+                <h3>3 Years</h3>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <a href="skills.html" class="cta-btn">VIEW MY SKILLS <i class="fas fa-arrow-right"
+                    style="margin-left: 10px;"></i></a>
+        </div>
+    </div>
+
+    <style>
+        .footer-socials a {
+            color: var(--text-muted);
+            font-size: 26px;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .footer-socials a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 15px var(--accent-color);
+            transform: scale(1.25);
+        }
+    </style>
+
+    <div class="footer-socials" style="text-align: center; margin-top: 30px;">
+        <a href="mailto:elissabalqiess@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="https://instagram.com/elissabalqies/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/601128250897" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.linkedin.com/in/elissa-balqiess-44a1a43a6" target="_blank"><i
+                class="fab fa-linkedin"></i></a>
+    </div>
+
+    <div class="footer-copyright" style="text-align: center; color: #94A3B8; font-size: 11px; margin-top: 20px;">
+        <p>&copy; 2026 ELISA BALQIS. ALL RIGHTS RESERVED.</p>
+    </div>
+
+    <script>
+        function startEduSlideshow(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const slides = container.getElementsByTagName('img');
+            let current = 0;
+
+            setInterval(() => {
+                slides[current].classList.remove('active');
+                current = (current + 1) % slides.length;
+                slides[current].classList.add('active');
+            }, 3000);
+        }
+
+        window.onload = () => {
+            startEduSlideshow('sek5-slides');
+            startEduSlideshow('perak-slides');
+            startEduSlideshow('degree-slides');
+        };
+    </script>
+</body>
+
+</html>

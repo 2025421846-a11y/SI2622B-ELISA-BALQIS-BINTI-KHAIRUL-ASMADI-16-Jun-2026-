@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Elisa Balqis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0D131F;
+            --card-bg: #161F30;
+            --accent-color: #00F5D4;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-color: #233047;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-muted);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px;
+            overflow-x: hidden;
+        }
+
+        .name-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .name-header img {
+            height: 65px;
+            width: auto;
+            display: inline-block;
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 5px;
+            background-color: #0D131F;
+            box-shadow: 0 0 15px #00F5D4, inset 0 0 10px #00F5D4;
+            animation: floatAnimation 3s ease-in-out infinite;
+        }
+
+        @keyframes floatAnimation {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8A99AD;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 5px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.6);
+        }
+
+        .projects-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .showcase-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .showcase-tag {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.4);
+        }
+
+        .showcase-title {
+            font-size: 24px;
+            color: var(--text-main);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 20px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 35px rgba(0, 245, 212, 0.1);
+        }
+
+        .laptop-mockup {
+            background: #090E17;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .laptop-top-bar {
+            background: #0D131F;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 6px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .laptop-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+        }
+
+        .dot-r {
+            background: #ef4444;
+        }
+
+        .dot-y {
+            background: #eab308;
+        }
+
+        .dot-g {
+            background: #22c55e;
+        }
+
+        .laptop-screen {
+            width: 100%;
+            height: 200px;
+            background: #090E17;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .laptop-screen img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .laptop-screen img:hover {
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-name {
+            font-size: 18px;
+            color: var(--text-main);
+            margin: 0 0 10px 0;
+            font-weight: 600;
+        }
+
+        .project-desc {
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0 0 20px 0;
+            text-align: justify;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-badge {
+            background: rgba(0, 245, 212, 0.04);
+            border: 1px solid rgba(0, 245, 212, 0.15);
+            color: var(--text-main);
+            padding: 5px 12px;
+            font-size: 11px;
+            font-weight: 500;
+            border-radius: 8px;
+        }
+
+        .view-btn {
+            align-self: flex-start;
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 8px 24px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+        }
+
+        .view-btn:hover {
+            background-color: var(--accent-color);
+            color: #0D131F;
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        .video-link {
+            font-size: 12px;
+            color: var(--accent-color);
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .video-link:hover {
+            text-shadow: 0 0 10px var(--accent-color);
+            text-decoration: underline;
+        }
+
+        .project-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(13, 19, 31, 0.95);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .project-modal.show {
+            display: flex;
+        }
+
+        .modal-content-wrapper {
+            position: relative;
+            max-width: 85%;
+            max-height: 85%;
+        }
+
+        .modal-image {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: var(--text-main);
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .project-card {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            body {
+                padding: 20px;
+            }
+        }
+
+        .footer-section {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 20px;
+        }
+
+        .btn-proceed {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 35px;
+            border: 2px solid var(--accent-color);
+            border-radius: 30px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            background: transparent;
+            margin-bottom: 40px;
+        }
+
+        .btn-proceed:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .social-icons a {
+            color: #8A99AD;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .social-icons a.whatsapp-glow:hover {
+            color: #00F5D4;
+            text-shadow: 0 0 15px #00F5D4;
+        }
+
+        .copyright {
+            font-size: 11px;
+            color: #6272A4;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="name-header">
+        <img src="images/eb logo name.png" alt="EB Logo">
+    </div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT ME</a>
+        <a href="education.html">EDUCATION</a>
+        <a href="skills.html">SKILLS</a>
+        <a href="experience.html">EXPERIENCE</a>
+        <a href="project.html" class="active">PROJECTS</a>
+        <a href="awards.html">AWARDS</a>
+        <a href="contact_me.html">CONTACT ME</a>
+    </nav>
+
+    <div class="projects-container">
+
+        <div class="showcase-header">
+            <div class="showcase-tag">My Work</div>
+            <h1 class="showcase-title">Project Showcase & Assignments</h1>
+        </div>
+
+        <div class="projects-list">
+
+            <div class="project-card">
+                <div class="laptop-mockup">
+                    <div class="laptop-top-bar">
+                        <div class="laptop-dot dot-r"></div>
+                        <div class="laptop-dot dot-y"></div>
+                        <div class="laptop-dot dot-g"></div>
+                    </div>
+                    <div class="laptop-screen">
+                        <img src="images/project 6.jpg" alt="Billboard" class="clickable-img"
+                            data-img="images/project 6.jpg">
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">Commercial Billboard</h3>
+                    <p class="project-desc">An outdoor print advertising concept focusing on grid alignment, clean
+                        typography, and balanced layout structures to ensure maximum visual impact from a distance.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Graphic Design</span>
+                        <span class="tech-badge">Advertising</span>
+                    </div>
+                    <button class="view-btn" data-img="images/project 6.jpg">View Project</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="laptop-mockup">
+                    <div class="laptop-top-bar">
+                        <div class="laptop-dot dot-r"></div>
+                        <div class="laptop-dot dot-y"></div>
+                        <div class="laptop-dot dot-g"></div>
+                    </div>
+                    <div class="laptop-screen">
+                        <img src="images/project 10.jpg" alt="Typography" class="clickable-img"
+                            data-img="images/project 10.jpg">
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">Zombie Vector Typography</h3>
+                    <p class="project-desc">A custom-designed vector alphabet pack created in Adobe Illustrator. Each
+                        letter (A-Z) was illustrated individually with thematic horror elements and textures for digital
+                        assets.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Adobe Illustrator</span>
+                        <span class="tech-badge">Vector Graphic</span>
+                    </div>
+                    <button class="view-btn" data-img="images/project 10.jpg">View Project</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="laptop-mockup">
+                    <div class="laptop-top-bar">
+                        <div class="laptop-dot dot-r"></div>
+                        <div class="laptop-dot dot-y"></div>
+                        <div class="laptop-dot dot-g"></div>
+                    </div>
+                    <div class="laptop-screen">
+                        <img src="images/project 9.jpg" alt="Quiz Game" class="clickable-img"
+                            data-img="images/project 9.jpg">
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">Interactive Educational Quiz</h3>
+                    <p class="project-desc">An interactive educational quiz application built using Adobe Animate.
+                        Features custom vector animations, user input click triggers, and a simple quiz score tracking
+                        system.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Adobe Animate</span>
+                        <span class="tech-badge">Interactive Logic</span>
+                    </div>
+                    <button class="view-btn" data-img="images/project 9.jpg">View Project</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="laptop-mockup">
+                    <div class="laptop-top-bar">
+                        <div class="laptop-dot dot-r"></div>
+                        <div class="laptop-dot dot-y"></div>
+                        <div class="laptop-dot dot-g"></div>
+                    </div>
+                    <div class="laptop-screen">
+                        <img src="images/project 3.png" alt="Coding" class="clickable-img"
+                            data-img="images/project 3.png">
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">Front-End Web Page</h3>
+                    <p class="project-desc">Writing clean webpage structures using semantic HTML5 and managing
+                        inline/internal layout properties. Focuses on organizing code tags and creating structured text
+                        layouts.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">HTML5</span>
+                        <span class="tech-badge">CSS Layout</span>
+                    </div>
+                    <button class="view-btn" data-img="images/project 3.png">View Project</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="laptop-mockup">
+                    <div class="laptop-top-bar">
+                        <div class="laptop-dot dot-r"></div>
+                        <div class="laptop-dot dot-y"></div>
+                        <div class="laptop-dot dot-g"></div>
+                    </div>
+                    <div class="laptop-screen">
+                        <img src="images/project 12.png" alt="Excel System" class="clickable-img"
+                            data-img="images/project 12.png">
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">PBF Data Entry System</h3>
+                    <p class="project-desc">A structured user menu and order input form created inside Microsoft Excel.
+                        Users can fill out food data validation fields and use dedicated reset or save macros to store
+                        records.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Microsoft Excel</span>
+                        <span class="tech-badge">Data Entry</span>
+                    </div>
+                    <button class="view-btn" data-img="images/project 12.png">View Project</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="laptop-mockup">
+                    <div class="laptop-top-bar">
+                        <div class="laptop-dot dot-r"></div>
+                        <div class="laptop-dot dot-y"></div>
+                        <div class="laptop-dot dot-g"></div>
+                    </div>
+                    <div class="laptop-screen">
+                        <img src="images/project 7.jpg" alt="Architect Blueprint" class="clickable-img"
+                            data-img="images/project 7.jpg">
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">Production Stage Layout Plan</h3>
+                    <p class="project-desc">A detailed blueprint layout mapping out a live production stage setup.
+                        Includes spatial tracking for spectator seating arrangements, crew walk paths, host placements,
+                        and camera angles.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Technical Drawing</span>
+                        <span class="tech-badge">Spatial Planning</span>
+                    </div>
+                    <button class="view-btn" data-img="images/project 7.jpg">View Project</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="laptop-mockup">
+                    <div class="laptop-top-bar">
+                        <div class="laptop-dot dot-r"></div>
+                        <div class="laptop-dot dot-y"></div>
+                        <div class="laptop-dot dot-g"></div>
+                    </div>
+                    <div class="laptop-screen">
+                        <img src="images/project 5.png" alt="3D Exhibition Booth" class="clickable-img"
+                            data-img="images/project 5.png">
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">3D Exhibition Booth</h3>
+                    <p class="project-desc">A commercial kiosk pavilion designed and rendered using 3ds Max. This is an
+                        original structural concept featuring customized neon light fixtures and realistic interior mall
+                        material shaders.</p>
+
+                    <a href="https://youtu.be/JG_hpiFlF9Y" target="_blank" class="video-link">For more 3D Exhibition
+                        Booth video, click here</a>
+
+                    <div class="project-tech">
+                        <span class="tech-badge">3ds Max</span>
+                        <span class="tech-badge">3D Rendering</span>
+                    </div>
+                    <button class="view-btn" data-img="images/project 5.png">View Project</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="laptop-mockup">
+                    <div class="laptop-top-bar">
+                        <div class="laptop-dot dot-r"></div>
+                        <div class="laptop-dot dot-y"></div>
+                        <div class="laptop-dot dot-g"></div>
+                    </div>
+                    <div class="laptop-screen">
+                        <img src="images/3d_max.png" alt="3D Classroom Rendering" class="clickable-img"
+                            data-img="images/3d_max.png">
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">3D Classroom Environmental Design</h3>
+                    <p class="project-desc">An immersive horror-themed classroom environment concept modeled and
+                        rendered in 3ds Max. Titled "When A's Turn to F's", this scene focuses on custom low-poly asset
+                        creation, atmospheric lighting shaders, and detailed texture placements to establish an eerie,
+                        dramatic spatial storytelling environment.</p>
+
+                    <div class="project-tech">
+                        <span class="tech-badge">3ds Max</span>
+                        <span class="tech-badge">3D Modeling</span>
+                        <span class="tech-badge">Lighting & Shading</span>
+                    </div>
+                    <button class="view-btn" data-img="images/3d_max.png">View Project</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="laptop-mockup">
+                    <div class="laptop-top-bar">
+                        <div class="laptop-dot dot-r"></div>
+                        <div class="laptop-dot dot-y"></div>
+                        <div class="laptop-dot dot-g"></div>
+                    </div>
+                    <div class="laptop-screen">
+                        <img src="images/project 2.png" alt="ERD" class="clickable-img" data-img="images/project 2.png">
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">Entity-Relationship Diagram</h3>
+                    <p class="project-desc">Database modeling mapping out relational systems for an order workflow.
+                        Created via ER-Assistant to plan table links between customer details, order lines, and product
+                        categories.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Database Design</span>
+                        <span class="tech-badge">ER-Assistant</span>
+                    </div>
+                    <button class="view-btn" data-img="images/project 2.png">View Project</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="laptop-mockup">
+                    <div class="laptop-top-bar">
+                        <div class="laptop-dot dot-r"></div>
+                        <div class="laptop-dot dot-y"></div>
+                        <div class="laptop-dot dot-g"></div>
+                    </div>
+                    <div class="laptop-screen">
+                        <img src="images/project 1.png" alt="Library Floor Plan" class="clickable-img"
+                            data-img="images/project 1.png">
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">Library Interior Layout</h3>
+                    <p class="project-desc">An interior floor plan designed for a modern community library. Features
+                        optimized micro-zoning configurations including public reading zones, computer hubs, group
+                        discussion spaces, and a prayer room (Surau).</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Interior Design</span>
+                        <span class="tech-badge">Floor Plan</span>
+                    </div>
+                    <button class="view-btn" data-img="images/project 1.png">View Project</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="project-modal" id="imageModal">
+        <div class="modal-content-wrapper">
+            <span class="modal-close" id="closeModal">&times;</span>
+            <img class="modal-image" id="targetModalImg" src="" alt="Expanded View">
+        </div>
+    </div>
+
+    <div class="footer-section">
+        <a href="awards.html" class="btn-proceed">
+            Proceed to Awards <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <div class="social-icons">
+            <a href="mailto:elissabalqiess@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://www.instagram.com/elissabalqiess" target="_blank"><i
+                    class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/601128250897" target="_blank" class="whatsapp-glow"><i
+                    class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://www.linkedin.com/in/elissa-balqiess-44a1a43a6" target="_blank"><i
+                    class="fa-brands fa-linkedin"></i></a>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 ELISA BALQIS. ALL RIGHTS RESERVED.
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('targetModalImg');
+        const closeModal = document.getElementById('closeModal');
+
+        function openModal(imgSrc) {
+            modalImg.src = imgSrc;
+            modal.classList.add('show');
+        }
+
+        document.querySelectorAll('.view-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const imgAttr = this.getAttribute('data-img');
+                if (imgAttr) {
+                    openModal(imgAttr);
+                }
+            });
+        });
+
+        document.querySelectorAll('.clickable-img').forEach(img => {
+            img.addEventListener('click', function () {
+                openModal(this.getAttribute('data-img'));
+            });
+        });
+
+        closeModal.addEventListener('click', () => modal.classList.remove('show'));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('show');
+        });
+    </script>
+
+</body>
+
+</html>

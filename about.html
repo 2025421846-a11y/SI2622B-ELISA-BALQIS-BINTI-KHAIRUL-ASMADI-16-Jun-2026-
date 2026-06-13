@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Elisa Balqis Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0D131F;
+            --card-bg: #161F30;
+            --accent-color: #00F5D4;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-color: #233047;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-muted);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px;
+            padding-bottom: 40px;
+            overflow-x: hidden;
+        }
+
+        .name-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .name-header img {
+            height: 65px;
+            width: auto;
+            display: inline-block;
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 5px;
+            background-color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent-color), inset 0 0 10px var(--accent-color);
+            animation: floatAnimation 3s ease-in-out infinite;
+        }
+
+        @keyframes floatAnimation {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8A99AD;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.4s ease;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.6);
+        }
+
+        .section-wrapper {
+            max-width: 1000px;
+            margin: 0 auto 60px auto;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 45px;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transition: transform 0.4s ease, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .section-wrapper:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 35px rgba(0, 245, 212, 0.08);
+        }
+
+        .section-wrapper:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .text-content {
+            flex: 1.2;
+            min-width: 300px;
+        }
+
+        .image-slideshow {
+            flex: 1;
+            position: relative;
+            height: 380px;
+            min-width: 280px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 0 25px rgba(0, 245, 212, 0.15);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .section-wrapper:hover .image-slideshow {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 30px rgba(0, 245, 212, 0.3);
+        }
+
+        .image-slideshow img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .image-slideshow img.active {
+            opacity: 1;
+        }
+
+        h2 {
+            color: var(--text-main);
+            font-size: 32px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.9;
+            text-align: justify;
+            color: var(--text-muted);
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(0, 245, 212, 0.4);
+        }
+
+        .quote-box {
+            border-left: 3px solid var(--accent-color);
+            padding-left: 20px;
+            font-style: italic;
+            margin-top: 30px;
+            color: var(--text-main);
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 245, 212, 0.1);
+            color: var(--accent-color);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0, 245, 212, 0.2);
+            box-shadow: 0 0 10px rgba(0, 245, 212, 0.1);
+        }
+
+        .stats-container {
+            max-width: 1000px;
+            margin: 80px auto 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+
+        .stat-card:hover,
+        .stat-card.glow-card {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(0, 245, 212, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card:hover .stat-number,
+        .stat-card.glow-card .stat-number {
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.4);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 14px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px rgba(0, 245, 212, 0.1);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-color);
+            color: #0D131F;
+            box-shadow: 0 0 25px var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        .social-footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .social-icons-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin-bottom: 15px;
+        }
+
+        .social-link-icon {
+            color: #8A99AD;
+            font-size: 26px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+
+
+        .social-link-icon:hover {
+            color: var(--accent-color);
+            transform: scale(1.25);
+            text-shadow: 0 0 15px var(--accent-color);
+        }
+
+        .copyright-text {
+            font-size: 11px;
+            color: #52627A;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+
+            .section-wrapper,
+            .section-wrapper:nth-child(even) {
+                flex-direction: column;
+                padding: 30px;
+            }
+
+            .image-slideshow {
+                width: 100%;
+                height: 300px;
+            }
+
+            .social-icons-wrapper {
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="name-header">
+        <img src="images/eb logo name.png" alt="EB Logo">
+    </div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html" class="active">ABOUT ME</a>
+        <a href="education.html">EDUCATION</a>
+        <a href="skills.html">SKILLS</a>
+        <a href="experience.html">EXPERIENCE</a>
+        <a href="project.html">PROJECTS</a>
+        <a href="awards.html">AWARDS</a>
+        <a href="contact_me.html">CONTACT ME</a>
+    </nav>
+
+    <div class="section-wrapper">
+        <div class="text-content">
+            <div class="badge">Generational Support</div>
+            <h2>First-Born Leadership</h2>
+            <p>
+                Behind every major milestone achieved, my family serves as my ultimate anchor and pillar of strength.
+                Raised as the <span class="highlight">first-born child</span> in a family of <span
+                    class="highlight">three siblings</span>, growing up alongside my younger brother and younger sister
+                has fundamentally instilled in me a deep sense of responsibility, guidance, and natural leadership.
+            </p>
+            <p>
+                Being the eldest means paving the way and setting a strong example. Their continuous support inspires me
+                to confidently navigate my multi-disciplinary path, striving to turn both creative ideas and logical
+                systems into realities.
+            </p>
+        </div>
+        <div class="image-slideshow" id="family-show">
+            <img src="images/bby pic1.jpg" class="active" alt="Childhood 1">
+            <img src="images/bby pic2.jpg" alt="Childhood 2">
+            <img src="images/bby pic 3.jpg" alt="Childhood 3">
+            <img src="images/bby pic 4.jpg" alt="Childhood 4">
+            <img src="images/bby pic 5.jpg" alt="Childhood 5">
+        </div>
+    </div>
+
+    <div class="section-wrapper">
+        <div class="text-content">
+            <div class="badge">Academic Foundation</div>
+            <h2>Visual Instincts</h2>
+            <p>
+                My professional baseline was forged during my <span class="highlight">Diploma in Graphic Design &
+                    Multimedia at UiTM</span>. This wasn't just about aesthetics; it was about understanding the
+                psychology of visual communication. This foundation allows me to approach Information Systems with a
+                "Design-First" mentality—ensuring that every system I build is not only functional but visually
+                sophisticated.
+            </p>
+            <p>
+                From digital illustration to brand architecture, my time in UiTM taught me that <span
+                    class="highlight">great design is transparent</span>, but the impact is everlasting.
+            </p>
+        </div>
+        <div class="image-slideshow" id="diploma-show">
+            <img src="images/diploma 1.jpg" class="active" alt="Diploma 1">
+            <img src="images/diploma 2.jpg" alt="Diploma 2">
+            <img src="images/diploma 3.jpg" alt="Diploma 3">
+            <img src="images/diploma 4.jpg" alt="Diploma 4">
+            <img src="images/diploma 5.jpg" alt="Diploma 5">
+            <img src="images/diploma 7.jpg" alt="Diploma 7">
+        </div>
+    </div>
+
+    <div class="section-wrapper">
+        <div class="text-content">
+            <div class="badge">Athletic Leadership</div>
+            <h2>Spirit of a Champion</h2>
+            <p>
+                Excellent isn't confined to the classroom. As an active netball player representing UiTM in the <span
+                    class="highlight">SUPRO</span> games, I've learned the true meaning of agility, team synergy, and
+                strategic pressure. Athletics have instilled in me a competitive edge and the mental resilience required
+                to tackle high-stakes projects in the tech world.
+            </p>
+            <p>
+                On the court, as in coding, every move counts, and <span class="highlight">teamwork makes the dream
+                    work</span>.
+            </p>
+        </div>
+        <div class="image-slideshow" id="supro-show">
+            <img src="images/supro1.jpg" class="active" alt="SUPRO Netball 1">
+            <img src="images/supro 2.jpg" alt="SUPRO Netball 2">
+        </div>
+    </div>
+
+    <div class="section-wrapper">
+        <div class="text-content">
+            <div class="badge">Musical Precision</div>
+            <h2>Art & Logic</h2>
+            <p>
+                I thrive at the unique intersection of <span class="highlight">creative digital artistry</span> and
+                <span class="highlight">complex analytical systems</span>. My journey isn't just about writing code;
+                it's about engineering experiences that resonate. Whether I'm fine-tuning a database or architecting a
+                user interface, I bring the same level of discipline I use when hitting the perfect strings on my
+                electric guitar.
+            </p>
+            <div class="quote-box">
+                "Precision in rhythm, logic in code, and absolute creativity in every vision."
+            </div>
+        </div>
+        <div class="image-slideshow" id="guitar-show">
+            <img src="images/guitar 1.jpg" class="active" alt="Guitar 1">
+            <img src="images/guitar 2.jpg" alt="Guitar 2">
+            <img src="images/guitar 3.jpg" alt="Guitar 3">
+        </div>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-number">1st</div>
+            <div class="stat-label">Eldest of 3</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">Years Designing</div>
+        </div>
+        <div class="stat-card glow-card">
+            <div class="stat-number">UiTM</div>
+            <div class="stat-label">Proud Alumna</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Driven By Passion</div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <a href="education.html" class="cta-btn">VIEW MY EDUCATION <i class="fas fa-arrow-right"
+                style="margin-left: 8px;"></i></a>
+    </div>
+
+    <footer class="social-footer">
+        <div class="social-icons-wrapper">
+            <a href="mailto:elissabalqiess@gmail.com" class="social-link-icon" title="Email Me">
+                <i class="fas fa-envelope"></i>
+            </a>
+            <a href="https://instagram.com/USERNAME_KAU" target="_blank" class="social-link-icon" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/601128250897" target="_blank" class="social-link-icon" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://linkedin.com/in/USERNAME_KAU" target="_blank" class="social-link-icon" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+        </div>
+        <div class="copyright-text">
+            © 2026 Elisa Balqis. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        function startSlideshow(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const slides = container.getElementsByTagName('img');
+            let current = 0;
+
+            setInterval(() => {
+                slides[current].classList.remove('active');
+                current = (current + 1) % slides.length;
+                slides[current].classList.add('active');
+            }, 3000);
+        }
+
+        window.onload = () => {
+            startSlideshow('family-show');
+            startSlideshow('diploma-show');
+            startSlideshow('supro-show');
+            startSlideshow('guitar-show');
+        };
+    </script>
+</body>
+
+</html>

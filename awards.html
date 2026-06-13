@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awards | Elisa Balqis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0D131F;
+            --card-bg: #161F30;
+            --accent-color: #00F5D4;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-color: #233047;
+            --gold-glow: #FFD700;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-muted);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px;
+            overflow-x: hidden;
+        }
+
+        .name-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .name-header img {
+            height: 65px;
+            width: auto;
+            display: inline-block;
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 5px;
+            background-color: #0D131F;
+            box-shadow: 0 0 15px #00F5D4, inset 0 0 10px #00F5D4;
+            animation: floatAnimation 3s ease-in-out infinite;
+        }
+
+        @keyframes floatAnimation {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8A99AD;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 5px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.6);
+        }
+
+        .awards-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .showcase-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .showcase-tag {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.4);
+        }
+
+        .showcase-title {
+            font-size: 24px;
+            color: var(--text-main);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .award-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+        }
+
+        .award-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 35px rgba(0, 245, 212, 0.1);
+        }
+
+        .award-icon {
+            font-size: 35px;
+            color: var(--gold-glow);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+            background: rgba(255, 215, 0, 0.05);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .award-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .award-year {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .award-title {
+            font-size: 16px;
+            color: var(--text-main);
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+
+        .award-org {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0 0 12px 0;
+        }
+
+        .award-desc {
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+            text-align: justify;
+        }
+
+        @media (max-width: 768px) {
+            .awards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                padding: 20px;
+            }
+        }
+
+        .footer-section {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 20px;
+        }
+
+        .btn-proceed {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 35px;
+            border: 2px solid var(--accent-color);
+            border-radius: 30px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            background: transparent;
+            margin-bottom: 40px;
+        }
+
+        .btn-proceed:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .social-icons a {
+            color: #8A99AD;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .copyright {
+            font-size: 11px;
+            color: #6272A4;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="name-header">
+        <img src="images/eb logo name.png" alt="EB Logo">
+    </div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT ME</a>
+        <a href="education.html">EDUCATION</a>
+        <a href="skills.html">SKILLS</a>
+        <a href="experience.html">EXPERIENCE</a>
+        <a href="project.html">PROJECTS</a>
+        <a href="awards.html" class="active">AWARDS</a>
+        <a href="contact_me.html">CONTACT ME</a>
+    </nav>
+
+    <div class="awards-container">
+
+        <div class="showcase-header">
+            <div class="showcase-tag">Achievements</div>
+            <h1 class="showcase-title">Awards & Certifications</h1>
+        </div>
+
+        <div class="awards-grid">
+
+
+            <div class="award-card">
+                <div class="award-icon"><i class="fa-solid fa-trophy"></i></div>
+                <div class="award-info">
+                    <span class="award-year">2025</span>
+                    <h3 class="award-title">Best Graphic Designer Award</h3>
+                    <p class="award-org">Faculty of Creative Media</p>
+                    <p class="award-desc">Recognized for outstanding creativity, technical skill, and consistency in
+                        delivering high-quality visual assets and project layouts.</p>
+                </div>
+            </div>
+
+
+            <div class="award-card">
+                <div class="award-icon"><i class="fa-solid fa-medal"></i></div>
+                <div class="award-info">
+                    <span class="award-year">2024</span>
+                    <h3 class="award-title">Dean's List Award</h3>
+                    <p class="award-org">Academic Excellence Ceremony</p>
+                    <p class="award-desc">Awarded for achieving excellent academic results with a GPA above 3.50 for
+                        consecutive semesters.</p>
+                </div>
+            </div>
+
+
+            <div class="award-card">
+                <div class="award-icon"><i class="fa-solid fa-certificate"></i></div>
+                <div class="award-info">
+                    <span class="award-year">2024</span>
+                    <h3 class="award-title">UI/UX Design Certification</h3>
+                    <p class="award-org">Adobe Professional Hub</p>
+                    <p class="award-desc">Successfully completed advanced training in interface design wireframing,
+                        interactive prototyping, and user testing principles.</p>
+                </div>
+            </div>
+
+
+            <div class="award-card">
+                <div class="award-icon"><i class="fa-solid fa-star"></i></div>
+                <div class="award-info">
+                    <span class="award-year">2023</span>
+                    <h3 class="award-title">1st Place - Multimedia Quiz Competition</h3>
+                    <p class="award-org">National Tech Festival</p>
+                    <p class="award-desc">Won top place in a fast-paced interactive quiz showcasing logic, front-end
+                        design structure knowledge, and rapid asset creation.</p>
+                </div>
+            </div>
+
+
+            <div class="award-card">
+                <div class="award-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="award-info">
+                    <span class="award-year">Leadership</span>
+                    <h3 class="award-title">Event Committee Leader</h3>
+                    <p class="award-org">Leadership & Event Management</p>
+                    <p class="award-desc">Actively served as an event committee leader and facilitator, managing
+                        logistics and coordinating tasks effectively.</p>
+                </div>
+            </div>
+
+            <div class="award-card">
+                <div class="award-icon"><i class="fa-solid fa-trophy"></i></div>
+                <div class="award-info">
+                    <span class="award-year">Sports</span>
+                    <h3 class="award-title">Netball Tournament Gold Medalist</h3>
+                    <p class="award-org">Sports & Co-Curricular</p>
+                    <p class="award-desc">Participated in the tournament and achieved the Gold Medal through excellent
+                        team co-ordination.</p>
+                </div>
+            </div>
+
+
+            <div class="award-card">
+                <div class="award-icon"><i class="fa-solid fa-palette"></i></div>
+                <div class="award-info">
+                    <span class="award-year">Professional</span>
+                    <h3 class="award-title">Freelance Graphic Designer</h3>
+                    <p class="award-org">Professional Development</p>
+                    <p class="award-desc">Delivered creative visual assets and digital designs tailored to meet various
+                        industry standards.</p>
+                </div>
+            </div>
+
+
+            <div class="award-card">
+                <div class="award-icon"><i class="fa-solid fa-handshake"></i></div>
+                <div class="award-info">
+                    <span class="award-year">Community</span>
+                    <h3 class="award-title">Volunteer Program Participant</h3>
+                    <p class="award-org">Community & Professional Development</p>
+                    <p class="award-desc">Engaged in local community programs to build meaningful soft skills and expand
+                        networks.</p>
+                </div>
+            </div>
+
+
+            <div class="award-card">
+                <div class="award-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="award-info">
+                    <span class="award-year">Education</span>
+                    <h3 class="award-title">Diploma in Graphic Design & Multimedia</h3>
+                    <p class="award-org">UiTM Graduate & Dean's List Award</p>
+                    <p class="award-desc">Graduated with academic excellence, obtaining the Dean's List Award during the
+                        course of study.</p>
+                </div>
+            </div>
+
+
+            <div class="award-card">
+                <div class="award-icon"><i class="fa-solid fa-medal"></i></div>
+                <div class="award-info">
+                    <span class="award-year">Co-Curricular</span>
+                    <h3 class="award-title">Netball Tournament Participant</h3>
+                    <p class="award-org">University Sports Representative</p>
+                    <p class="award-desc">Active Participation in Co-Curricular Activities.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="footer-section">
+        <a href="contact_me.html" class="btn-proceed">
+            Proceed to Contact Me <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <div class="social-icons">
+            <a href="mailto:elissabalqiess@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://www.instagram.com/elissabalqiess" target="_blank"><i
+                    class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/601128250897" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://www.linkedin.com/in/elissa-balqiess-44a1a43a6" target="_blank"><i
+                    class="fa-brands fa-linkedin"></i></a>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 ELISA BALQIS. ALL RIGHTS RESERVED.
+        </div>
+    </div>
+
+</body>
+
+</html>

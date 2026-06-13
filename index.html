@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individual Assignment - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --bg-color: #0D131F;
+            --card-bg: #161F30;
+            --accent-color: #00F5D4;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-color: #233047;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            color: #C3C9D5;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .name-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .name-header img {
+            height: 65px;
+            width: auto;
+            display: inline-block;
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 5px;
+            background-color: var(--bg-color);
+            box-shadow: 0 0 15px var(--accent-color), inset 0 0 10px var(--accent-color);
+            animation: floatAnimation 3s ease-in-out infinite;
+        }
+
+        @keyframes floatAnimation {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8A99AD;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 5px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.6);
+        }
+
+        .main-container {
+            max-width: 950px;
+            margin: 0 auto 40px auto;
+            display: flex;
+            gap: 40px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            align-items: center;
+        }
+
+        .profile-box {
+            flex: 1;
+            text-align: center;
+        }
+
+        .profile-box img {
+            width: 220px;
+            height: 220px;
+            border-radius: 20px;
+            border: 3px solid var(--accent-color);
+            padding: 6px;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(0, 245, 212, 0.2);
+            transition: 0.3s ease;
+        }
+
+        .profile-box img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 25px var(--accent-color);
+        }
+
+        .info-box {
+            flex: 2;
+        }
+
+        .info-box h1 {
+            font-size: 32px;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .terminal-container {
+            margin-bottom: 20px;
+            display: block;
+            min-height: 24px;
+
+        }
+
+        .terminal-sub {
+            font-family: monospace;
+            color: var(--accent-color);
+            font-size: 14px;
+            display: inline-block;
+            text-shadow: 0 0 8px rgba(0, 245, 212, 0.3);
+        }
+
+
+        .cursor {
+            color: var(--accent-color);
+            animation: blink-caret 0.75s step-end infinite;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        @keyframes blink-caret {
+
+            from,
+            to {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .details-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .details-list li {
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: #C3C9D5;
+            display: flex;
+            gap: 10px;
+        }
+
+        .details-list b {
+            color: var(--accent-color);
+            min-width: 80px;
+            display: inline-block;
+        }
+
+        .about-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-muted);
+            text-align: justify;
+            margin-bottom: 25px;
+        }
+
+        .btn-view-id {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-view-id:hover {
+            background: var(--accent-color);
+            color: #0D131F;
+            box-shadow: 0 0 20px rgba(0, 245, 212, 0.4);
+        }
+
+        .personal-gallery {
+            max-width: 950px;
+            margin: 0 auto 40px auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .gallery-title {
+            font-size: 18px;
+            color: var(--accent-color);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .slideshow-container {
+            max-width: 500px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: #090F1A;
+        }
+
+        .slideshow-container img {
+            width: 100%;
+            height: 350px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .gallery-caption {
+            font-size: 13px;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-top: 15px;
+        }
+
+        .extra-section {
+            max-width: 950px;
+            margin: 0 auto 40px auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        .extra-card {
+            flex: 1;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .extra-card:hover {
+            border-color: var(--accent-color);
+        }
+
+        .card-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background: #090F1A;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .contact-section {
+            max-width: 950px;
+            margin: 0 auto 60px auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+        }
+
+        .contact-grid {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .contact-image-box {
+            flex: 1;
+            text-align: center;
+        }
+
+        .contact-image-box img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-form-box {
+            flex: 2;
+        }
+
+        .contact-form-box p {
+            font-size: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            background: #090F1A;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            color: var(--text-main);
+            font-family: inherit;
+            margin-bottom: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        .send-btn {
+            background: var(--accent-color);
+            color: #0D131F;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .send-btn:hover {
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            max-width: 950px;
+            margin: 0 auto;
+            padding-top: 20px;
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .footer-line {
+            height: 1px;
+            background: var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-icons a {
+            color: var(--text-muted);
+            font-size: 24px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+
+            .main-container,
+            .contact-grid,
+            .extra-section {
+                flex-direction: column;
+            }
+        }
+
+
+        .welcome-toast {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent-color);
+            color: var(--text-main);
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 245, 212, 0.3);
+            z-index: 9999;
+            transition: top 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .welcome-toast.show {
+            top: 30px;
+        }
+
+        .welcome-toast i {
+            color: var(--accent-color);
+            font-size: 16px;
+            animation: waveAnimation 1.5s infinite;
+        }
+
+        @keyframes waveAnimation {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(15deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="welcomeToast" class="welcome-toast">
+        <i class="fa-solid fa-hand-wave"></i> 💻 Welcome to Elisa Balqis's Professional Portfolio
+    </div>
+
+    <div class="name-header">
+        <a href="student.html">
+            <img src="images/eb logo name.png" alt="EB Logo">
+        </a>
+    </div>
+
+    <nav>
+
+        <a href="index.html" class="active">HOME</a>
+        <a href="about.html">ABOUT ME</a>
+        <a href="education.html">EDUCATION</a>
+        <a href="skills.html">SKILLS</a>
+        <a href="experience.html">EXPERIENCE</a>
+        <a href="project.html">PROJECTS</a>
+        <a href="awards.html">AWARDS</a>
+        <a href="contact_me.html">CONTACT ME</a>
+
+    </nav>
+
+    <div class="main-container">
+        <div class="profile-box">
+            <img src="images/profile.jpg" alt="Elisa Balqis">
+        </div>
+
+        <div class="info-box">
+            <h1>Let's Get to Know Me!</h1>
+            <div class="terminal-container">
+                <span class="terminal-sub">> <span id="typing-text"></span></span><span class="cursor">_</span>
+            </div>
+
+            <ul class="details-list">
+
+                <li><b>Name:</b> Elisa Balqis Binti Khairul Asmadi</li>
+                <li><b>Age:</b> 22 Years Old</li>
+                <li><b>Studies:</b> Information Systems Management (Hons)</li>
+                <li><b>Goal:</b> Data Analyst / Web Developer</li>
+
+            </ul>
+
+            <p class="about-text">
+
+                Most people see data and design as two different worlds, I see them as the perfect combination. As an
+                Information Systems
+                major with a strong foundation in graphic design, I possess the rare ability to blend technical logic
+                with creative
+                aesthetics. Whether I am turning raw data into meaningful insights or building modern web applications,
+                I focus on
+                creating digital experiences that are not only powerful under the hood but also intuitive and
+                beautifully designed.
+
+            </p>
+
+            <a href="student.html" class="btn-view-id">
+                <i class="fas fa-id-card"></i> VIEW MY ID
+            </a>
+        </div>
+    </div>
+
+    <div class="personal-gallery">
+        <p class="gallery-title">The Heart of My Journey</p>
+        <div class="slideshow-container">
+            <div class="mySlides" style="display:none;"><img src="images/fam 2.jpg" alt="Family 2"></div>
+            <div class="mySlides" style="display:none;"><img src="images/fam3.jpg" alt="Family 3"></div>
+            <div class="mySlides" style="display:none;"><img src="images/family pic.jpg" alt="Family Pic"></div>
+            <div class="mySlides" style="display:none;"><img src="images/fam 4.jpg" alt="Family Pic"></div>
+        </div>
+        <p class="gallery-caption">"Every step I take, every dream I chase, is possible because my family never stopped
+            believing in me 𖹭"</p>
+    </div>
+
+    <div class="extra-section">
+        <div class="extra-card">
+            <div class="card-label">Digital Toolbox</div>
+            <div>
+                <span class="tech-badge">Adobe Suite</span>
+                <span class="tech-badge">HTML5/CSS3</span>
+                <span class="tech-badge">SQL DB</span>
+                <span class="tech-badge">Figma</span>
+            </div>
+        </div>
+        <div class="extra-card" onclick="refreshInspiration()" style="cursor: pointer;">
+            <div class="card-label">
+                Daily Inspiration <i class="fas fa-sync-alt"
+                    style="font-size: 10px; margin-left: 5px; color: var(--accent-color);"></i>
+            </div>
+            <p id="inspiration-text" style="font-size: 13px; color: #94A3B8; margin: 0; transition: opacity 0.3s;">
+
+                🤍 Ya Allah, ease my journey, strengthen my heart, and bless every step towards my dreams.
+
+            </p>
+        </div>
+    </div>
+
+    <div class="contact-section" id="contact">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h2 style="color: var(--accent-color); letter-spacing: 2px; text-transform: uppercase; font-size: 18px;">
+                Contact Details</h2>
+            <p style="font-style: italic; color: #94A3B8; font-size: 13px;">Thank you for visiting my portfolio. I look
+                forward to connecting with inspiring individuals, exploring new
+                opportunities, and building a meaningful future together!</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-image-box">
+                <img src="images/me 2.jpg" alt="Elisa Balqis">
+            </div>
+
+            <div class="contact-form-box">
+                <div style="margin-bottom: 25px;">
+                    <p><i class="fas fa-map-marker-alt" style="color: var(--accent-color);"></i> Shah Alam, Selangor</p>
+                    <p><i class="fas fa-phone" style="color: var(--accent-color);"></i> +60 11 2825 0897</p>
+                    <p><i class="fas fa-envelope" style="color: var(--accent-color);"></i> elissabalqiess@gmail.com</p>
+                </div>
+                <form>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" placeholder="Your Name">
+                        <input type="email" placeholder="Your Email">
+                    </div>
+                    <textarea placeholder="Your Message" rows="4"></textarea>
+                    <button type="button" class="send-btn" style="float: right;">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="tagline">Precision in Logic, Creativity in Vision.</p>
+        <div class="footer-line"></div>
+        <div class="social-icons">
+            <a href="mailto:elissabalqiess@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="https://www.instagram.com/elissabalqies/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/601128250897" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.linkedin.com/in/elissa-balqiess-44a1a43a6" target="_blank"><i
+                    class="fab fa-linkedin"></i></a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

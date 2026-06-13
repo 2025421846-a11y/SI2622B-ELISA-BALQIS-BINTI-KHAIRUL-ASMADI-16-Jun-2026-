@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience | Elisa Balqis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0D131F;
+            --card-bg: #161F30;
+            --accent-color: #00F5D4;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-color: #233047;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-muted);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .name-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .name-header img {
+            height: 65px;
+            width: auto;
+            display: inline-block;
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 5px;
+            background-color: #0D131F;
+            box-shadow: 0 0 15px #00F5D4, inset 0 0 10px #00F5D4;
+            animation: floatAnimation 3s ease-in-out infinite;
+        }
+
+        @keyframes floatAnimation {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8A99AD;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 5px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.6);
+        }
+
+        .experience-container {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 45px;
+        }
+
+
+        .experience-container::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-color), var(--border-color));
+            box-shadow: 0 0 10px rgba(0, 245, 212, 0.3);
+        }
+
+        .exp-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 35px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s;
+        }
+
+        .exp-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 35px rgba(0, 245, 212, 0.1);
+        }
+
+        /* Kedudukan Pin Ikon pada Garis */
+        .exp-dot {
+            position: absolute;
+            left: -41px;
+            top: 28px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 2px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 11px;
+            box-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+            z-index: 2;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .exp-title-box h2 {
+            margin: 0;
+            color: var(--text-main);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .exp-title-box p {
+            margin: 4px 0 0 0;
+            color: var(--accent-color);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .exp-date {
+            background: #090E17;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: var(--text-main);
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+        }
+
+        .exp-body {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .exp-body li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            font-size: 13.5px;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .exp-body li:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-body li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .exp-stats {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0 5px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: #090E17;
+            border: 1px solid var(--border-color);
+            padding: 10px 15px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 100px;
+            transition: 0.3s;
+        }
+
+        .stat-item:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(0, 245, 212, 0.2);
+        }
+
+        .stat-num {
+            display: block;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-shadow: 0 0 8px rgba(0, 245, 212, 0.4);
+        }
+
+        .stat-label {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .learned-section {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .learned-title {
+            font-size: 11px;
+            color: var(--accent-color);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .learned-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge-item {
+            background: rgba(0, 245, 212, 0.04);
+            border: 1px solid rgba(0, 245, 212, 0.15);
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .badge-item:hover {
+            background: rgba(0, 245, 212, 0.1);
+            border-color: var(--accent-color);
+        }
+
+        .badge-item i {
+            color: var(--accent-color);
+            margin-right: 6px;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 60px;
+            padding-bottom: 60px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 13px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-color);
+            color: #0D131F;
+            box-shadow: 0 0 25px var(--accent-color);
+        }
+
+        .footer-socials {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .footer-socials a {
+            color: var(--text-muted);
+            font-size: 26px;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .footer-socials a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 15px var(--accent-color);
+            transform: scale(1.25);
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color: #94A3B8;
+            font-size: 11px;
+            margin-top: 20px;
+        }
+
+        /* Paparan Responsif Peranti Mudah Alih Berasaskan Grid Optima */
+        @media (max-width: 768px) {
+            body {
+                padding: 30px 15px;
+            }
+
+            .experience-container {
+                padding-left: 30px;
+            }
+
+            .experience-container::before {
+                left: 5px;
+            }
+
+            .exp-card {
+                padding: 20px;
+            }
+
+            .exp-dot {
+                left: -31px;
+                top: 22px;
+                width: 20px;
+                height: 20px;
+                font-size: 9px;
+            }
+
+            .exp-header {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .exp-date {
+                align-self: flex-start;
+                font-size: 11px;
+                padding: 4px 10px;
+            }
+
+            .exp-body li {
+                text-align: left;
+                font-size: 13px;
+            }
+
+            nav {
+                gap: 15px;
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="name-header">
+        <img src="images/eb logo name.png" alt="EB Logo">
+    </div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT ME</a>
+        <a href="education.html">EDUCATION</a>
+        <a href="skills.html">SKILLS</a>
+        <a href="experience.html" class="active">EXPERIENCE</a>
+        <a href="project.html">PROJECTS</a>
+        <a href="awards.html">AWARDS</a>
+        <a href="contact_me.html">CONTACT ME</a>
+    </nav>
+
+    <div class="experience-container">
+
+        <div class="exp-card">
+            <div class="exp-dot"><i class="fas fa-palette"></i></div>
+            <div class="exp-header">
+                <div class="exp-title-box">
+                    <h2>Freelance Graphic Designer & Video Editor</h2>
+                    <p>Self-Employed / Remote Projects</p>
+                </div>
+                <div class="exp-date">2021 – Present</div>
+            </div>
+            <ul class="exp-body">
+                <li>Designed posters, promotional materials, and digital graphics based on client requirements.</li>
+                <li>Edited short-form videos and multimedia content for social media platforms and personal projects.
+                </li>
+                <li>Utilized Adobe Photoshop, Illustrator, Canva, and video editing software to create engaging visual
+                    content.</li>
+                <li>Communicated directly with clients to understand project objectives and deliver creative solutions.
+                </li>
+                <li>Managed multiple projects while meeting deadlines and maintaining design quality.</li>
+            </ul>
+
+            <div class="exp-stats">
+                <div class="stat-item">
+                    <span class="stat-num">25+</span>
+                    <span class="stat-label">Design Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">10+</span>
+                    <span class="stat-label">Video Edits</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">4+</span>
+                    <span class="stat-label">Years Exp</span>
+                </div>
+            </div>
+
+            <div class="learned-section">
+                <div class="learned-title">✔ What I Learned</div>
+                <div class="learned-badges">
+                    <div class="badge-item"><i class="fas fa-check"></i> Client Communication</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> Creative Direction</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> Deadline Management</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exp-card">
+            <div class="exp-dot"><i class="fas fa-users"></i></div>
+            <div class="exp-header">
+                <div class="exp-title-box">
+                    <h2>Orientation Program Committee Member</h2>
+                    <p>Diploma in Graphic Design & Multimedia | UiTM</p>
+                </div>
+                <div class="exp-date">Event Based</div>
+            </div>
+            <ul class="exp-body">
+                <li>Assisted in organizing orientation activities for incoming diploma students.</li>
+                <li>Guided and supported new students during registration and campus adaptation activities.</li>
+                <li>Coordinated with committee members to ensure smooth event execution.</li>
+                <li>Developed leadership, teamwork, and event management skills through active participation.</li>
+            </ul>
+
+            <div class="learned-section">
+                <div class="learned-title">✔ What I Learned</div>
+                <div class="learned-badges">
+                    <div class="badge-item"><i class="fas fa-check"></i> Event Coordination</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> Public Speaking</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> Teamwork & Leadership</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exp-card">
+            <div class="exp-dot"><i class="fas fa-laptop-code"></i></div>
+            <div class="exp-header">
+                <div class="exp-title-box">
+                    <h2>Personal Portfolio Website Developer</h2>
+                    <p>Self-Initiated Web Project</p>
+                </div>
+                <div class="exp-date">2025 – Present</div>
+            </div>
+            <ul class="exp-body">
+                <li>Designed and developed a responsive personal e-portfolio website using HTML, CSS, and JavaScript.
+                </li>
+                <li>Created a consistent visual identity through custom branding and user interface design.</li>
+                <li>Implemented interactive features including image galleries, navigation systems, and responsive
+                    layouts.</li>
+                <li>Combined creative design principles with information systems knowledge to enhance user experience.
+                </li>
+            </ul>
+
+            <div class="learned-section">
+                <div class="learned-title">✔ What I Learned</div>
+                <div class="learned-badges">
+                    <div class="badge-item"><i class="fas fa-check"></i> HTML5 & CSS3 Glow</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> UI/UX Design (Figma)</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> Responsive Layouts</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exp-card">
+            <div class="exp-dot"><i class="fas fa-store"></i></div>
+            <div class="exp-header">
+                <div class="exp-title-box">
+                    <h2>Retail Sales Assistant</h2>
+                    <p>Part-Time (Semester Breaks)</p>
+                </div>
+                <div class="exp-date">2021 – Present</div>
+            </div>
+            <ul class="exp-body">
+                <li>Assisted customers with product inquiries and recommendations.</li>
+                <li>Managed daily sales transactions and organized product displays.</li>
+                <li>Maintained inventory and ensured products were presented attractively.</li>
+                <li>Developed strong communication and customer service skills through direct interaction with
+                    customers.</li>
+                <li>Adapted to fast-paced retail environments while maintaining professionalism.</li>
+            </ul>
+
+            <div class="learned-section">
+                <div class="learned-title">✔ What I Learned</div>
+                <div class="learned-badges">
+                    <div class="badge-item"><i class="fas fa-check"></i> Customer Communication</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> Cash Handling</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> Problem Solving</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> Team Collaboration</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exp-card">
+            <div class="exp-dot"><i class="fas fa-burger"></i></div>
+            <div class="exp-header">
+                <div class="exp-title-box">
+                    <h2>Family Business Assistant</h2>
+                    <p>Ramadan Bazaar (Seasonal Business Experience)</p>
+                </div>
+                <div class="exp-date">Seasonal</div>
+            </div>
+            <ul class="exp-body">
+                <li>Assisted in preparing and selling burgers and roti john during Ramadan bazaars.</li>
+                <li>Managed customer orders and handled cash transactions efficiently.</li>
+                <li>Worked closely with family members to ensure smooth daily operations.</li>
+                <li>Developed multitasking, teamwork, and problem-solving skills in a high-demand environment.</li>
+                <li>Contributed to customer satisfaction through friendly and efficient service.</li>
+            </ul>
+
+            <div class="learned-section">
+                <div class="learned-title">✔ What I Learned</div>
+                <div class="learned-badges">
+                    <div class="badge-item"><i class="fas fa-check"></i> High-Demand Operations</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> Cash Management</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> Multitasking Under Pressure</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exp-card">
+            <div class="exp-dot"><i class="fas fa-chart-bar"></i></div>
+            <div class="exp-header">
+                <div class="exp-title-box">
+                    <h2>Academic Information Systems Projects</h2>
+                    <p>Management Information Systems Coursework</p>
+                </div>
+                <div class="exp-date">2025 – Present</div>
+            </div>
+            <ul class="exp-body">
+                <li>Participated in database management, system analysis, and information systems development projects.
+                </li>
+                <li>Applied SQL and information management concepts to solve academic case studies.</li>
+                <li>Collaborated with team members to complete project-based assignments and presentations.</li>
+                <li>Strengthened analytical thinking, problem-solving, and technical documentation skills.</li>
+            </ul>
+
+            <div class="learned-section">
+                <div class="learned-title">✔ What I Learned</div>
+                <div class="learned-badges">
+                    <div class="badge-item"><i class="fas fa-check"></i> Database Management (SQL)</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> Systems Analysis</div>
+                    <div class="badge-item"><i class="fas fa-check"></i> Technical Documentation</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="cta-section">
+        <a href="project.html" class="cta-btn">PROCEED TO PROJECTS <i class="fas fa-arrow-right"
+                style="margin-left: 8px;"></i></a>
+    </div>
+
+    <div class="footer-socials">
+        <a href="mailto:elissabalqiess@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.instagram.com/elissabalqies/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/601128250897" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.linkedin.com/in/elissa-balqiess-44a1a43a6" target="_blank"><i
+                class="fab fa-linkedin"></i></a>
+    </div>
+
+    <div class="footer-copyright">
+        <p>&copy; 2026 ELISA BALQIS. ALL RIGHTS RESERVED.</p>
+    </div>
+
+</body>
+
+</html>
